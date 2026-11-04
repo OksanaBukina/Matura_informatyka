@@ -170,6 +170,57 @@ print(zbior1)   # Output np.: {False, 3, 5, 6, 'kot', 'pies'}
 
 ---
 
+### 🔗 Referencje (odwołania do pamięci) a mutowalność obiektów
+
+W języku Python zmienne nie przechowują samych danych bezpośrednio, lecz działają jak **referencje (wskaźniki / etykiety)** prowadzące do obiektów zapisanych w pamięci komputera.
+
+Kiedy wykonujemy przypisanie `b = a`, Python **nie tworzy kopii obiektu**, lecz kopiuje samą referencję — od tego momentu obie zmienne `a` oraz `b` wskazują na **dokładnie ten sam obiekt w pamięci** (można to sprawdzić funkcją `id(a) == id(b)` lub operatorem `a is b`).
+
+Skutki takiego przypisania zależą od tego, czy dany typ kontenera jest **mutowalny** (zmienny), czy **niemutowalny** (niezmienny):
+
+1. **Kontenery mutowalne (`list`, `set`, `dict`):**
+   Ponieważ obiekt można modyfikować „w miejscu” (*in-place*), wywołanie metody modyfikującej (np. `b.append(5)`, `b.add(5)` lub dodanie klucza `b['k'] = 5`) zmienia zawartość wspólnego obiektu w pamięci. Zmiana ta będzie **natychmiast widoczna również pod zmienną `a`**!
+2. **Kontenery niemutowalne (`tuple`, `str`):**
+   Obiektu niemutowalnego nie da się zmienić w miejscu. Wykonanie operacji `b = b + (5,)` tworzy w pamięci **zupełnie nową krotkę** `(1, 2, 3, 4, 5)` i przypisuje do zmiennej `b` referencję do tego nowego obiektu. Zmienna `a` nadal wskazuje na pierwotną, niezmienioną krotkę `(1, 2, 3, 4)`.
+
+#### Tabela porównawcza z przykładami działania referencji
+
+| Typ kontenera | Mutowalność | Kod przykładowy | Wynik `print(a)` | Wyjaśnienie co dzieje się w pamięci |
+| :--- | :--- | :--- | :--- | :--- |
+| **Lista (`list`)** | **Mutowalna** | `a = [1, 2, 3, 4]`<br>`b = a`<br>`b.append(5)`<br>`print(a)` | `[1, 2, 3, 4, 5]` | Zmienne `a` i `b` wskazują na tę samą listę. Metoda `b.append(5)` modyfikuje ten wspólny obiekt w miejscu, dlatego `a` również zawiera `5`. |
+| **Zbiór (`set`)** | **Mutowalny** | `a = {1, 2, 3, 4}`<br>`b = a`<br>`b.add(5)`<br>`print(a)` | `{1, 2, 3, 4, 5}` | Zmienne `a` i `b` wskazują na ten sam zbiór. Metoda `b.add(5)` dodaje element bezpośrednio do wspólnego zbioru w pamięci. |
+| **Słownik (`dict`)** | **Mutowalny** | `a = {'x': 1, 'y': 2}`<br>`b = a`<br>`b['z'] = 3`<br>`print(a)` | `{'x': 1, 'y': 2, 'z': 3}` | Zmienne `a` i `b` wskazują na ten sam słownik. Dopisanie klucza przez `b` modyfikuje oryginalny słownik widoczny pod `a`. |
+| **Krotka (`tuple`)** | **Niemutowalna** | `a = (1, 2, 3, 4)`<br>`b = a`<br>`b = b + (5,)`<br>`print(a)` | `(1, 2, 3, 4)` | Krotki nie można zmienić w miejscu. Wyrażenie `b + (5,)` tworzy **nową krotkę** `(1, 2, 3, 4, 5)` i przypisuje ją do `b`, a zmienna `a` nadal wskazuje na starą krotkę `(1, 2, 3, 4)`. |
+
+#### Przykłady w kodzie Python:
+
+```python
+# 1. Lista (mutowalna) — zmiana przez 'b' zmienia również 'a'
+a = [1, 2, 3, 4]
+b = a
+b.append(5)
+print(a)   # Output: [1, 2, 3, 4, 5]
+
+# 2. Zbiór (mutowalny) — zmiana przez 'b' zmienia również 'a'
+a = {1, 2, 3, 4}
+b = a
+b.add(5)
+print(a)   # Output: {1, 2, 3, 4, 5}
+
+# 3. Krotka (niemutowalna) — 'b = b + (5,)' tworzy nowy obiekt, 'a' bez zmian
+a = (1, 2, 3, 4)
+b = a
+b = b + (5,)
+print(a)   # Output: (1, 2, 3, 4)
+print(b)   # Output: (1, 2, 3, 4, 5)
+```
+
+> [!TIP]
+> **Jak skopiować listę, zbiór lub słownik bez współdzielenia referencji?**
+> Jeśli chcesz utworzyć niezależną kopię obiektu mutowalnego (tak, aby zmiany w `b` nie wpływały na `a`), użyj metody `.copy()` (np. `b = a.copy()`) lub wycinania dla list (`b = a[:]`).
+
+---
+
 ### ✏️ Samodzielne zadania: Kontenery
 1. Utwórz listę `zakupy` zawierającą 5 produktów oraz krotkę `punkt_gps` zawierającą dwie wartości (szerokość i długość geograficzna). Wyjaśnij w komentarzu kodu, dlaczego dla pozycji GPS lepsza jest krotka niż lista.
 2. Utwórz zbiór `imiona = {"Anna", "Piotr", "Anna", "Paweł", "Piotr"}`. Wyświetl go i sprawdź, ile elementów ostatecznie w nim pozostało.
