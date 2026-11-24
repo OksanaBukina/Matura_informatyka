@@ -441,6 +441,18 @@ pierwszy = jakas_lista.pop(0)
 print(pierwszy)      # 1
 print(jakas_lista)   # [2, 3, True, 4, 5]
 
+# Usuwanie elementów lub wycinków (slicing) za pomocą instrukcji del:
+people = ["Tom", "Bob", "Alice", "Sam", "Bill", "Kate", "Mike"]
+
+del people[1]    # usuwamy drugi element (o indeksie 1)
+print(people)    # ["Tom", "Alice", "Sam", "Bill", "Kate", "Mike"]
+
+del people[:3]   # usuwamy elementy od początku do czwartego elementu niewłącznie
+print(people)    # ["Bill", "Kate", "Mike"]
+
+del people[1:]   # usuwamy elementy od drugiego elementu (o indeksie 1) do końca
+print(people)    # ["Bill"]
+
 tagi_produkt1 = ['buty', 'sportowe', 'nike', 'rozmiar-42']
 print(' | '.join(tagi_produkt1)) # 'buty | sportowe | nike | rozmiar-42'
 
