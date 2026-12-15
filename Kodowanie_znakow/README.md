@@ -609,10 +609,10 @@ with open("tekst.txt", "r", encoding="utf-8") as plik:
 
 **Ответы для самопроверки (Odpowiedzi do samodzielnego sprawdzenia):**
 
-1. 64.
+1. `64`
 2. 10 битов (*10 bitów*).
-3. 01000001.
-4. 65.
+3. `01000001`
+4. `65`
 5. 3 байта (*3 bajty*).
 6. 4 байта (*4 bajty*).
 
