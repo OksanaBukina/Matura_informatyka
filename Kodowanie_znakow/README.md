@@ -4,8 +4,6 @@
 **Тема:** как компьютер представляет буквы, цифры и специальные символы в виде чисел и двоичных кодов.  
 *Temat: W jaki sposób komputer reprezentuje litery, cyfry i znaki specjalne za pomocą liczb i kodów binarnych.*
 
-
-
 ---
 
 ## 1. Зачем нужно кодирование символов? (Dlaczego kodowanie znaków jest potrzebne?)
@@ -26,7 +24,7 @@
 ↓  
 **Двоичный код (Kod binarny):** 01000001
 
-Таким образом, буква A хранится в виде последовательности битов \`01000001\` (в 8-битном представлении).
+Таким образом, буква A хранится в виде последовательности битов `01000001` (в 8-битном представлении).
 
 **Главная идея:** кодирование символов (*kodowanie znaków*) — это установление соответствия между символами и числовыми кодами.
 
@@ -56,13 +54,13 @@
 
 Количество возможных комбинаций рассчитывается по формуле:
 
-\[
+$
 N=2^n
-\]
+$
 
 Где:
-- \(N\) — количество комбинаций (*liczba kombinacji*);
-- \(n\) — количество битов (*liczba bitów*).
+- $N$ — количество комбинаций (*liczba kombinacji*);
+- $n$ — количество битов (*liczba bitów*).
 
 | Количество бит (Liczba bitów) | Возможных комбинаций (Liczba kombinacji) |
 |---:|---:|
@@ -79,9 +77,9 @@ N=2^n
 
 Сколько различных символов можно закодировать с помощью 8 бит?
 
-\[
+$
 N=2^8=256
-\]
+$
 
 Ответ (*Odpowiedź*): 256 символов (*256 znaków*).
 
@@ -95,9 +93,9 @@ N=2^8=256
 
 С помощью 7 бит можно закодировать:
 
-\[
+$
 2^7=128
-\]
+$
 
 То есть 128 кодовых позиций (*pozycji kodowych*): от 0 до 127.
 
@@ -126,7 +124,7 @@ ASCII включает:
 - Строчная a имеет код 97.
 - Цифра 0 имеет код 48.
 
-Очень важно: символ \`0\` и числовое значение 0 — не одно и то же. Символ \`0\` в ASCII имеет код 48.
+Очень важно: символ `0` и числовое значение 0 — не одно и то же. Символ `0` в ASCII имеет код 48.
 
 ### Как устроена нумерация букв? (Numeracja liter)
 
@@ -153,9 +151,9 @@ ASCII включает:
 
 Разница между кодом заглавной и строчной буквы одной латинской буквы равна 32.
 
-\[
+$
 97-65=32
-\]
+$
 
 ### Недостаток ASCII (Wady ASCII)
 
@@ -172,9 +170,9 @@ ASCII не содержит:
 
 В некоторых системах использовалось 8 бит на символ.
 
-\[
+$
 2^8=256
-\]
+$
 
 Это позволило использовать 256 кодовых позиций вместо 128. Дополнительные позиции применялись для национальных алфавитов (*alfabety narodowe*), специальных знаков (*znaki specjalne*) и других символов.
 
@@ -237,9 +235,9 @@ Unicode содержит кодовые позиции (*punkty kodowe*) для 
 
 Переведём 41 из шестнадцатеричной системы в десятичную:
 
-\[
+$
 4\cdot16+1=65
-\]
+$
 
 Следовательно, U+0041 = 65.
 
@@ -334,15 +332,15 @@ Unicode содержит кодовые позиции (*punkty kodowe*) для 
 
 Например:
 
-\[
+$
 41_{16}=4\cdot16+1=65_{10}
-\]
+$
 
 А:
 
-\[
+$
 20_{16}=2\cdot16=32_{10}
-\]
+$
 
 Поэтому код пробела в ASCII — 32, или 20 в шестнадцатеричной системе.
 
@@ -352,92 +350,92 @@ Unicode содержит кодовые позиции (*punkty kodowe*) для 
 
 В Python есть встроенные функции (*wbudowane funkcje*):
 
-- \`ord()\` — возвращает числовую кодовую позицию символа;
-- \`chr()\` — возвращает символ по числовой кодовой позиции;
-- \`encode()\` — преобразует строку в байты;
-- \`decode()\` — преобразует байты обратно в строку.
+- `ord()` — возвращает числовую кодовую позицию символа;
+- `chr()` — возвращает символ по числовой кодовой позиции;
+- `encode()` — преобразует строку в байты;
+- `decode()` — преобразует байты обратно в строку.
 
 ### Функция ord()
 
-\`\`\`python
+```python
 znak = 'A'
 kod = ord(znak)
 print(kod)
-\`\`\`
+```
 
-Результат (*Wynik*): \`65\`.
+Результат (*Wynik*): `65`.
 
 ### Функция chr()
 
-\`\`\`python
+```python
 kod = 65
 znak = chr(kod)
 print(znak)
-\`\`\`
+```
 
-Результат: \`A\`.
+Результат: `A`.
 
 ### Перевод числа в двоичную систему (Konwersja liczby na system binarny)
 
-\`\`\`python
+```python
 kod = ord('A')
 print(bin(kod))
-\`\`\`
+```
 
-Результат: \`0b1000001\`.
+Результат: `0b1000001`.
 
 Если необходимо получить ровно 8 бит:
 
-\`\`\`python
+```python
 print(format(kod, '08b'))
-\`\`\`
+```
 
-Результат: \`01000001\`.
+Результат: `01000001`.
 
 ### Перевод строки в байты UTF-8 (Konwersja tekstu na bajty UTF-8)
 
-\`\`\`python
+```python
 tekst = "Ala ma kota"
 dane = tekst.encode("utf-8")
 print(dane)
-\`\`\`
+```
 
-Результат: \`b'Ala ma kota'\`.
+Результат: `b'Ala ma kota'`.
 
 Попробуем польскую букву:
 
-\`\`\`python
+```python
 tekst = "ł"
 print(tekst.encode("utf-8"))
-\`\`\`
+```
 
-Результат: \`b'\\xc5\\x82'\`.
+Результат: `b'\\xc5\\x82'`.
 
 Почему два байта? Потому что буква ł в UTF-8 занимает 2 байта.
 
 ### Сколько байтов занимает строка? (Ile bajtów zajmuje tekst?)
 
-\`\`\`python
+```python
 tekst = "Ala ma kota"
 print(len(tekst))
 print(len(tekst.encode("utf-8")))
-\`\`\`
+```
 
-Результат: \`11\` и \`11\`.
+Результат: `11` и `11`.
 
 А теперь:
 
-\`\`\`python
+```python
 tekst = "Zażółć"
 print(len(tekst))
 print(len(tekst.encode("utf-8")))
-\`\`\`
+```
 
 Здесь количество символов и байтов будет разным.
 
 Это очень важное различие:
-- \`len(tekst)\` — количество элементов строки Python;
-- \`len(tekst.encode("utf-8"))\` — количество байтов в UTF-8.
+- `len(tekst)` — количество элементов строки Python;
+- `len(tekst.encode("utf-8"))` — количество байтов в UTF-8.
 
 ---
 
@@ -447,9 +445,9 @@ print(len(tekst.encode("utf-8")))
 
 Представим слово:
 
-\`\`\`python
+```python
 tekst = "Ał😀"
-\`\`\`
+```
 
 В нём три символа Python, но в UTF-8:
 - A — 1 байт;
@@ -458,23 +456,23 @@ tekst = "Ał😀"
 
 Всего:
 
-\[
+$
 1+2+4=7\text{ байт}
-\]
+$
 
 Проверим:
 
-\`\`\`python
+```python
 print(len(tekst))
 print(len(tekst.encode("utf-8")))
-\`\`\`
+```
 
 Результат:
 
-\`\`\`text
+```text
 3
 7
-\`\`\`
+```
 
 Важное уточнение: Unicode-кодовая позиция не всегда соответствует одному визуально воспринимаемому символу. Например, некоторые буквы с диакритическими знаками могут состоять из нескольких кодовых позиций.
 
@@ -484,24 +482,24 @@ print(len(tekst.encode("utf-8")))
 
 Это ситуация, когда текст отображается неправильно из-за использования неправильной кодировки при чтении.
 
-Например, вместо польского слова \`Zażółć\` можно увидеть набор непонятных символов.
+Например, вместо польского слова `Zażółć` можно увидеть набор непонятных символов.
 
 Причина: данные были записаны в одной кодировке, а прочитаны в другой.
 
 Чтобы избежать этого, при работе с файлами в Python желательно явно указывать UTF-8.
 
-\`\`\`python
+```python
 plik = open("tekst.txt", "r", encoding="utf-8")
 tekst = plik.read()
 plik.close()
-\`\`\`
+```
 
 Или более правильно:
 
-\`\`\`python
+```python
 with open("tekst.txt", "r", encoding="utf-8") as plik:
     tekst = plik.read()
-\`\`\`
+```
 
 ---
 
@@ -529,8 +527,8 @@ with open("tekst.txt", "r", encoding="utf-8") as plik:
 2. Ile bitów potrzeba do zakodowania 1024 różnych znaków?
 3. Zamień kod dziesiętny 65 na system binarny (8 bitów).
 4. Zamień kod szesnastkowy 41 na system dziesiętny.
-5. Ile bajtów zajmuje tekst \`ABC\` w kodowaniu UTF-8?
-6. Ile bajtów zajmuje tekst \`ął\` w kodowaniu UTF-8?
+5. Ile bajtów zajmuje tekst `ABC` w kodowaniu UTF-8?
+6. Ile bajtów zajmuje tekst `ął` w kodowaniu UTF-8?
 
 **Ответы для самопроверки (Odpowiedzi do samodzielnego sprawdzenia):**
 
@@ -547,19 +545,19 @@ with open("tekst.txt", "r", encoding="utf-8") as plik:
 
 *Napisz program, który wyświetla kod każdego znaku podanego słowa.*
 
-\`\`\`python
+```python
 tekst = "ABC"
 for znak in tekst:
     print(znak, ord(znak))
-\`\`\`
+```
 
 Результат:
 
-\`\`\`text
+```text
 A 65
 B 66
 C 67
-\`\`\`
+```
 
 ### Задача 2 (Zadanie 2)
 
@@ -567,10 +565,10 @@ C 67
 
 Подсказка:
 
-\`\`\`python
+```python
 for kod in range(65, 91):
     print(chr(kod), kod)
-\`\`\`
+```
 
 ### Задача 3 (Zadanie 3)
 
@@ -578,13 +576,13 @@ for kod in range(65, 91):
 
 Пример:
 
-\`\`\`text
+```text
 Wpisz słowo: ABC
 
 A 01000001
 B 01000010
 C 01000011
-\`\`\`
+```
 
 ### Задача 4 (Zadanie 4)
 
@@ -618,7 +616,7 @@ C 01000011
 5. Unicode определяет кодовые позиции символов. (*Unicode określa punkty kodowe znaków.*)
 6. UTF-8, UTF-16 и UTF-32 определяют способы представления кодовых позиций в байтах. (*UTF-8, UTF-16 i UTF-32 określają sposoby reprezentowania punktów kodowych za pomocą bajtów.*)
 7. Один символ может занимать несколько байтов. (*Jeden znak może zajmować kilka bajtów.*)
-8. В Python \`ord()\` возвращает кодовую позицию, \`chr()\` — символ, \`encode()\` — байты. (*W Pythonie \`ord()\` zwraca punkt kodowy, \`chr()\` — znak, a \`encode()\` — bajty.*)
+8. В Python `ord()` возвращает кодовую позицию, `chr()` — символ, `encode()` — байты. (*W Pythonie `ord()` zwraca punkt kodowy, `chr()` — znak, a `encode()` — bajty.*)
 
 ---
 
@@ -690,7 +688,7 @@ Unicode — стандарт, который присваивает символ
 **Рекомендация по подготовке (Wskazówka dotycząca nauki)**
 
 Удели особое внимание трём вещам:
-1. Вычислению \(2^n\) (*obliczanie potęg liczby 2*).
+1. Вычислению $2^n$ (*obliczanie potęg liczby 2*).
 2. Переводу кодов между десятичной, двоичной и шестнадцатеричной системами (*konwersja między systemem dziesiętnym, binarnym i szesnastkowym*).
 3. Различию между Unicode и UTF-8 (*różnica między Unicode a UTF-8*).
 
