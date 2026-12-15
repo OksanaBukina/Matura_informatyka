@@ -4,7 +4,7 @@
 **Тема:** как компьютер представляет буквы, цифры и специальные символы в виде чисел и двоичных кодов.  
 *Temat: W jaki sposób komputer reprezentuje litery, cyfry i znaki specjalne za pomocą liczb i kodów binarnych.*
 
-Урок предназначен для изучения информатики (*Informatyka*), программирования на Python и подготовки к заданиям по информатике на польском языке.
+
 
 ---
 
